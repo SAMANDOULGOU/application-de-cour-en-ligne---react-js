@@ -36,7 +36,7 @@ const Login = ({ onSwitchToRegister }) => {
       [name]: value
     }));
     // Effacer l'erreur quand l'utilisateur tape
-    if (error) setError('');
+    if (error) setError('les champs sont incorrectes');
   };
 
   const handleSubmit = async (e) => {
