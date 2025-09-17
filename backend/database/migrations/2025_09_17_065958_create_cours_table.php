@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('cours', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');               // titre du cours
+            $table->text('description');           // description du cours
+            $table->string('image')->nullable();   // image illustrative
+            $table->string('category');            // Frontend, Backend, Design, etc.
+            $table->string('instructor');          // nom du formateur
+            $table->string('duration');            // durée ex: "3h 20min"
+            $table->enum('level', ['Débutant', 'Intermédiaire', 'Avancé']); // niveau
+            $table->float('rating')->default(0);   // note moyenne
+            $table->boolean('isFollowed')->default(false); // suivi/favori
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('cours');
+    }
+};
