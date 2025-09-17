@@ -20,9 +20,10 @@ import {
   Person
 } from '@mui/icons-material';
 import { useAuth } from '../../contexts/AuthContext';
+import axios from 'axios';
 
 const Register = ({ onSwitchToLogin }) => {
-  const { register, isLoading } = useAuth();
+  const { isLoading } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -76,7 +77,17 @@ const Register = ({ onSwitchToLogin }) => {
     }
 
     try {
-      await register(formData.email, formData.password, formData.confirmPassword);
+      const values = {
+      ...formData,
+        password_confirmation: formData.confirmPassword
+      };
+      const response = await axios.post('http://127.0.0.1:8000/api/register', values,
+        { headers: { 'Content-Type': 'application/json' } }
+      );
+      if (response.status === 201) {
+        console.log('Inscription réussie');
+        setFormData({ email: '', password: '', confirmPassword: '' });
+      }
     } catch (err) {
       setError(err.message);
     }

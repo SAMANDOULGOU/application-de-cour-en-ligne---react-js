@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const AuthContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -50,36 +51,36 @@ export const AuthProvider = ({ children }) => {
     });
   };
 
-  const register = async (email, password, confirmPassword) => {
-    setIsLoading(true);
+  // const register = async (email, password, confirmPassword) => {
+  //   setIsLoading(true);
     
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        if (password !== confirmPassword) {
-          setIsLoading(false);
-          reject(new Error('Les mots de passe ne correspondent pas'));
-          return;
-        }
+  //   return new Promise((resolve, reject) => {
+  //     setTimeout(() => {
+  //       if (password !== confirmPassword) {
+  //         setIsLoading(false);
+  //         reject(new Error('Les mots de passe ne correspondent pas'));
+  //         return;
+  //       }
         
-        if (email && password.length >= 6) {
-          const userData = {
-            id: Date.now(),
-            email: email,
-            name: email.split('@')[0],
-            avatar: `https://ui-avatars.com/api/?name=${email.split('@')[0]}&background=1976d2&color=fff`
-          };
+  //       if (email && password.length >= 6) {
+  //         const userData = {
+  //           id: Date.now(),
+  //           email: email,
+  //           name: email.split('@')[0],
+  //           avatar: `https://ui-avatars.com/api/?name=${email.split('@')[0]}&background=1976d2&color=fff`
+  //         };
           
-          setUser(userData);
-          localStorage.setItem('user', JSON.stringify(userData));
-          setIsLoading(false);
-          resolve(userData);
-        } else {
-          setIsLoading(false);
-          reject(new Error('Données invalides'));
-        }
-      }, 1000);
-    });
-  };
+  //         setUser(userData);
+  //         localStorage.setItem('user', JSON.stringify(userData));
+  //         setIsLoading(false);
+  //         resolve(userData);
+  //       } else {
+  //         setIsLoading(false);
+  //         reject(new Error('Données invalides'));
+  //       }
+  //     }, 1000);
+  //   });
+  // };
 
   const logout = () => {
     setUser(null);
@@ -89,8 +90,8 @@ export const AuthProvider = ({ children }) => {
   const value = {
     user,
     isLoading,
+    setUser,
     login,
-    register,
     logout,
     isAuthenticated: !!user
   };

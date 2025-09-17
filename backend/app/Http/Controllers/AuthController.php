@@ -21,9 +21,9 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        $token = $user->createToken('auth_token')->plainTextToken;
+        // $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json(['user' => $user, 'token' => $token], 201);
+        return response()->json(['user' => $user], 201);
     }
 
     // CONNEXION
@@ -40,9 +40,9 @@ class AuthController extends Controller
             return response()->json(['message' => 'Email ou mot de passe invalide'], 401);
         }
 
-        $token = $user->createToken('auth_token')->plainTextToken;
+        // $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json(['user' => $user, 'token' => $token]);
+        return response()->json(['user' => $user], 200);
     }
 
     // UTILISATEUR CONNECTÉ

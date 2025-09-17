@@ -19,16 +19,18 @@ import {
   VisibilityOff
 } from '@mui/icons-material';
 import { useAuth } from '../../contexts/AuthContext';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const Login = ({ onSwitchToRegister }) => {
-  const { login, isLoading } = useAuth();
+  const {isLoading,setUser } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-
+  const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -49,7 +51,17 @@ const Login = ({ onSwitchToRegister }) => {
     }
 
     try {
-      await login(formData.email, formData.password);
+   
+      const response = await axios.post('http://127.0.0.1:8000/api/login', formData,
+        { headers: { 'Content-Type': 'application/json' } }
+      );
+      if (response.status === 200) {
+        console.log('Connexion réussie');
+        setFormData({ email: '', password: '' });
+        localStorage.setItem('user', JSON.stringify(response.data.user));
+        setUser(response.data.user);
+        navigate('/dashboard');
+      }
     } catch (err) {
       setError(err.message);
     }
